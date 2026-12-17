@@ -48,10 +48,10 @@ resource "aws_nat_gateway" "my_nat" {
 
 resource "aws_route_table" "public_rt" {
   vpc_id = aws_vpc.my_vpc.id
-  route = [{
+  route {
     gateway_id = aws_internet_gateway.my_igw.id
     cidr_block = "0.0.0.0/0"
-  }]
+  }
   tags = {
     Name = "public_rt"
   }
@@ -64,10 +64,10 @@ resource "aws_route_table_association" "public_rt_association" {
 
 resource "aws_route_table" "private_rt" {
   vpc_id = aws_vpc.my_vpc.id
-  route = [{
+  route {
     nat_gateway_id = aws_nat_gateway.my_nat.id
     cidr_block = "0.0.0.0/0"
-  }]
+  }
   tags = {
     Name = "private_rt"
   }
