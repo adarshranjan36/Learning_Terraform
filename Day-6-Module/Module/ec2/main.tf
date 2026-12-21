@@ -5,7 +5,7 @@ resource "aws_instance" "public_instance" {
   subnet_id = var.public_subnet
   vpc_security_group_ids = [var.sg_id]
   associate_public_ip_address = true
-  user_data = file("./user_data.sh")
+  user_data = file("${path.module}/user_data.sh")
   tags = {
     Name = "public_instance"
   }
