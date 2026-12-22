@@ -5,7 +5,7 @@ resource "aws_instance" "public_instance" {
   vpc_security_group_ids = [var.sg_id]
   subnet_id = var.public_subnet
   associate_public_ip_address = true
-  user_data = file("/root/Learning_Terraform/Day-7-tfvars/ec2/user_data.sh")
+  user_data = file("/root/Learning_Terraform/Day-7-tfvars/module/ec2/user_data.sh")
   tags = {
     Name = "public_server"
   }
