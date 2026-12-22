@@ -10,6 +10,6 @@ sg_name = "my_sg"
 sg_port = 80
 
 #ec2_instance
-ami = "ami-004dd039b50a07bdf"
+ami = "ami-0c01ecb5085b41ce9"
 instance_type = "t3.micro"
 key_name = "adarsh"
