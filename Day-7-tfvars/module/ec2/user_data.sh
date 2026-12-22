@@ -4,7 +4,7 @@ apt install nginx -y
 systemctl start nginx
 systemctl enable nginx
 
-cat <<EOF > /var/www/html/index.html
+echo <<EOF > /var/www/html/index.html
 <!DOCTYPE html>
 <html>
 <head>
