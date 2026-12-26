@@ -28,7 +28,7 @@ resource "aws_iam_role" "eks_cluster_role" {
 #Attach Four EKS Cluster Policies
 resource "aws_iam_role_policy_attachment" "eks_cluster_policies" {
   for_each = toset([
-     "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
+    "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
     "arn:aws:iam::aws:policy/AmazonEKSComputePolicy",
     "arn:aws:iam::aws:policy/AmazonEKSNetworkingPolicy",
     "arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy"
