@@ -13,7 +13,7 @@ data "aws_subnets" "default" {
 resource "aws_iam_role" "eks_cluster_role" {
   name = "eks_cluster_role"
 
-  assume_role_policy = jsondecode({
+  assume_role_policy = jsonencode({
     Version = "1012-10-17"
     Statement = [{
         Effect = "Allow"
@@ -53,7 +53,7 @@ resource "aws_eks_cluster" "eks" {
 #Node Group IAM Role
 resource "aws_iam_role" "eks_node_group_role" {
   name = "eks_node_group_role"
-  assume_role_policy = jsondecode({
+  assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
         Effect = "Allow"
